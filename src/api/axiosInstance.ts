@@ -24,9 +24,16 @@ axiosInstance.interceptors.request.use(
     }
 );
 
-// Response interceptor - handle 401 errors
+// Response interceptor - handle 401 errors and invalid responses
 axiosInstance.interceptors.response.use(
-    (response) => response,
+    (response) => {
+        // 確保回傳的是 JSON，避免在 MSW 失效時抓到 Vite 預設回傳的 index.html
+        const contentType = response.headers['content-type'];
+        if (contentType && !contentType.includes('application/json')) {
+            return Promise.reject(new Error('Invalid response content type'));
+        }
+        return response;
+    },
     (error) => {
         if (error.response?.status === 401) {
             // Token invalid or expired - will be handled by AuthContext

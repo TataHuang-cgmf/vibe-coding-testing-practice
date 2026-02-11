@@ -45,10 +45,25 @@ async function enableMocking() {
   });
 }
 
-enableMocking().then(() => {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <App />
-    </StrictMode>
-  );
-});
+console.log('[Main] 應用程式啟動中...');
+
+enableMocking()
+  .then(() => {
+    console.log('[Main] 模擬服務已就緒 (或已跳過)');
+  })
+  .catch((err) => {
+    console.error('[Main] 模擬服務啟動失敗:', err);
+  })
+  .finally(() => {
+    console.log('[Main] 開始執行 createRoot');
+    const rootElement = document.getElementById('root');
+    if (!rootElement) {
+      console.error('[Main] 找不到 #root 元素！');
+      return;
+    }
+    createRoot(rootElement).render(
+      <StrictMode>
+        <App />
+      </StrictMode>
+    );
+  });

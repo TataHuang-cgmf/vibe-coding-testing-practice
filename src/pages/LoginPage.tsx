@@ -72,7 +72,6 @@ export const LoginPage: React.FC = () => {
         setIsLoading(true);
         try {
             await login(email, password);
-            navigate('/dashboard', { replace: true });
         } catch (error) {
             const axiosError = error as AxiosError<{ message: string }>;
             const message = axiosError.response?.data?.message || '登入失敗，請稍後再試';
